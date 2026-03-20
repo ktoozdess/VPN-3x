@@ -1,0 +1,15 @@
+services:
+  3x-ui:
+    image: aircross/3x-ui:latest
+    container_name: 3x-ui
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      # Оставляем значение из рекомендаций проекта.
+      - XRAY_VMESS_AEAD_FORCED=false
+    volumes:
+      # Хранилище базы/настроек панели (чтобы всё сохранялось после перезапуска).
+      - /opt/docker/3x-ui:/etc/x-ui/
+      # Папка для сертификатов (используется панелью для SSL/ACME/Cloudflare).
+      - /opt/docker/acme.sh:/root/cert/
+
